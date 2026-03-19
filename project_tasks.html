@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EC.716 Project Task List</title>
+  <style>
+    :root {
+      --bg: #f4f1e8;
+      --panel: #fffdf8;
+      --text: #1f2933;
+      --muted: #5b6874;
+      --line: #d7d0c2;
+      --accent: #0f766e;
+      --accent-2: #b45309;
+      --header: #16324f;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      background:
+        radial-gradient(circle at top left, rgba(15, 118, 110, 0.10), transparent 28%),
+        radial-gradient(circle at top right, rgba(180, 83, 9, 0.08), transparent 25%),
+        linear-gradient(180deg, #f7f3ea 0%, var(--bg) 100%);
+      color: var(--text);
+    }
+
+    main {
+      width: 100%;
+      margin: 0;
+      padding: 40px 24px 56px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      line-height: 1.05;
+      color: var(--header);
+    }
+
+    p {
+      margin: 0;
+      color: var(--muted);
+      max-width: 72ch;
+      font-size: 1rem;
+    }
+
+    .panel {
+      margin-top: 24px;
+      background: color-mix(in srgb, var(--panel) 92%, white 8%);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 18px 40px rgba(22, 50, 79, 0.08);
+    }
+
+    .table-wrap {
+      overflow: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 1200px;
+    }
+
+    thead {
+      background: linear-gradient(90deg, #16324f 0%, #234d6d 100%);
+      color: #fff;
+    }
+
+    th, td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      position: sticky;
+      top: 0;
+      cursor: pointer;
+      user-select: none;
+      white-space: nowrap;
+      font-size: 0.95rem;
+    }
+
+    th:hover {
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    th.sorted-asc::after {
+      content: " ▲";
+      color: #c7f9f2;
+    }
+
+    th.sorted-desc::after {
+      content: " ▼";
+      color: #ffd7aa;
+    }
+
+    tbody tr:nth-child(even) {
+      background: rgba(22, 50, 79, 0.03);
+    }
+
+    tbody tr:hover {
+      background: rgba(15, 118, 110, 0.08);
+    }
+
+    td {
+      font-size: 0.96rem;
+      line-height: 1.4;
+    }
+
+    .meta {
+      margin-top: 10px;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 720px) {
+      main {
+        padding: 28px 14px 40px;
+      }
+
+      th, td {
+        padding: 10px 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>EC.716 Project Task List</h1>
+    <p>Generated from <code>project_tasks.csv</code>. Click any column header to sort.</p>
+    <div class="meta">This table is intended to be regenerated from the CSV whenever tasks are updated.</div>
+    <section class="panel">
+      <div class="table-wrap">
+        <table id="task-table">
+          <thead>
+            <tr><th onclick="sortTable(0)" data-type="task-id">Task ID</th><th onclick="sortTable(1)" data-type="text">Phase</th><th onclick="sortTable(2)" data-type="text">Task Title</th><th onclick="sortTable(3)" data-type="text">Description</th><th onclick="sortTable(4)" data-type="text">Primary Deliverable</th><th onclick="sortTable(5)" data-type="text">Depends On</th><th onclick="sortTable(6)" data-type="text">Can Be Done Asynchronously</th><th onclick="sortTable(7)" data-type="text">Suggested Participants</th><th onclick="sortTable(8)" data-type="priority">Priority</th><th onclick="sortTable(9)" data-type="text">Notes</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>P3-01</td><td>Scoping</td><td>Confirm project boundary and included buildings</td><td>Confirm whether the study includes only 372, 400, 403, and 428 Memorial Drive, and whether Project 7 / Charles River source options are in scope or treated as an optional concept.</td><td>One-page scope memo with included sites, excluded sites, and assumptions</td><td></td><td>Yes</td><td>Project manager; client liaison</td><td>High</td><td>This should happen first because it affects downstream analysis assumptions.</td></tr>
+<tr><td>P3-02</td><td>Scoping</td><td>Create shared assumptions register</td><td>Create a living assumptions log covering utility rates, occupancy assumptions, retrofit constraints, available data, and unresolved questions from stakeholders.</td><td>Editable assumptions tracker</td><td>P3-01</td><td>Yes</td><td>Project manager; documentation lead</td><td>High</td><td>Keep this updated throughout the project.</td></tr>
+<tr><td>P3-03</td><td>Research</td><td>Build literature review and prior-art bibliography</td><td>Collect sources on thermal energy networks, campus geothermal systems, water-source heat pump retrofits, student housing retrofits, and comparable case studies. Include citation-ready notes.</td><td>Annotated bibliography / references table</td><td>P3-01</td><td>Yes</td><td>Research lead; writing support</td><td>High</td><td>Can run in parallel with most technical tasks once scope is fixed.</td></tr>
+<tr><td>P3-04</td><td>Data Collection</td><td>Assemble base building fact sheets</td><td>Create one fact sheet per building with address, use, floor area, existing HVAC/DHW systems, known renovation timing, and available plans/data sources.</td><td>Building fact sheet set</td><td>P3-01</td><td>Yes</td><td>Building systems team</td><td>High</td><td>Use shared-folder square footage and notes from the project brief.</td></tr>
+<tr><td>P3-05</td><td>Data Collection</td><td>Request floor plans and available building documentation</td><td>Identify where floor plans, equipment schedules, renovation studies, and mechanical room layouts can be obtained for each building.</td><td>Document request log and received files index</td><td>P3-04</td><td>Yes</td><td>Client liaison; documentation lead</td><td>High</td><td>Needed to improve load and system-design quality.</td></tr>
+<tr><td>P3-06</td><td>Data Collection</td><td>Request utility and consumption data</td><td>Request historical steam, gas, electricity, and water-heating related consumption data for each building, including any MIT-supplied data and the known 400 Memorial Drive dataset.</td><td>Consumption data package and gap list</td><td>P3-04</td><td>Yes</td><td>Client liaison; energy analysis support</td><td>High</td><td>Critical input for empirical load estimation and cost analysis.</td></tr>
+<tr><td>P3-07</td><td>Data Collection</td><td>Map underground utility and site constraints</td><td>Compile available utility maps, DigSafe information, property boundaries, street crossings, and known subsurface constraints around 372, 400, 403, and 428 Memorial Drive.</td><td>Base site constraints map</td><td>P3-01</td><td>Yes</td><td>Site/civil team</td><td>High</td><td>This can start before formal utility marking if desktop data exists.</td></tr>
+<tr><td>P3-08</td><td>Regulatory</td><td>Research permitting and drilling regulations</td><td>Summarize Massachusetts well/drilling requirements, excavation permits, setback rules, and any likely approval pathway for this project area.</td><td>Permitting memo with citations</td><td>P3-07</td><td>Yes</td><td>Policy/regulatory lead</td><td>High</td><td>Should explicitly note what is known versus assumed.</td></tr>
+<tr><td>P3-09</td><td>Stakeholder</td><td>Investigate property access and right-of-way issues</td><td>Determine what permissions may be needed for piping under or across MIT property, Endicott Street, DCR land, and possible routes to Number 6 Club.</td><td>ROW and access issues memo</td><td>P3-07</td><td>Yes</td><td>Stakeholder liaison; site/civil support</td><td>High</td><td>Dependency for any design including 428 Memorial Drive.</td></tr>
+<tr><td>P3-10</td><td>Stakeholder</td><td>Assess co-property participation opportunities</td><td>Document whether the buildings can or should participate together in one network, and whether any owner coordination or phasing constraints exist.</td><td>Participation and phasing options memo</td><td>P3-01</td><td>Yes</td><td>Project manager; stakeholder liaison</td><td>Medium</td><td>Useful for selecting realistic network configurations.</td></tr>
+<tr><td>P3-11</td><td>Load Analysis</td><td>Estimate baseline building loads from empirical data</td><td>Use available consumption data to estimate annual and peak heating/cooling loads where empirical methods are feasible.</td><td>Empirical load calculations by building</td><td>P3-06</td><td>Yes</td><td>Energy modeling team</td><td>High</td><td>Should note uncertainty if data is incomplete.</td></tr>
+<tr><td>P3-12</td><td>Load Analysis</td><td>Model building loads using software</td><td>Use MABI, BEST, or another chosen tool to estimate annual and peak heating/cooling loads for each building.</td><td>Modeled load results by building</td><td>P3-04; P3-05</td><td>Yes</td><td>Energy modeling team</td><td>High</td><td>Can proceed in parallel with empirical analysis, then reconcile results.</td></tr>
+<tr><td>P3-13</td><td>Load Analysis</td><td>Reconcile load estimates and define design loads</td><td>Compare empirical and modeled results, document discrepancies, and select design loads for heating and cooling by building and for the cluster.</td><td>Design load summary table</td><td>P3-11; P3-12</td><td>No</td><td>Energy modeling lead</td><td>High</td><td>This is a gating task for well field and heat pump sizing.</td></tr>
+<tr><td>P3-14</td><td>Site Design</td><td>Assess well field feasibility zones</td><td>Identify where wells could realistically be placed, what well types are plausible, and what exclusions apply due to utilities, setbacks, and site access.</td><td>Well field feasibility sketch and constraints summary</td><td>P3-07; P3-08</td><td>Yes</td><td>Site/civil team; geothermal lead</td><td>High</td><td>Can begin before final loads, but final sizing will wait on design loads.</td></tr>
+<tr><td>P3-15</td><td>Site Design</td><td>Investigate subsurface conditions and prior bore data</td><td>Review available bore logs and the MIT Music Building subsurface exploration report to summarize geology, groundwater expectations, and drilling implications.</td><td>Subsurface conditions memo</td><td>P3-07</td><td>Yes</td><td>Geothermal lead; research support</td><td>Medium</td><td>Feeds both feasibility narrative and sizing assumptions.</td></tr>
+<tr><td>P3-16</td><td>Site Design</td><td>Develop preliminary well field design options</td><td>Using design loads and site constraints, propose one or more well field concepts with approximate well counts, depths, spacing, and routing assumptions.</td><td>Preliminary well field options table</td><td>P3-13; P3-14; P3-15</td><td>No</td><td>Geothermal lead; site/civil support</td><td>High</td><td>Include at least one conservative option if uncertainty is high.</td></tr>
+<tr><td>P3-17</td><td>System Design</td><td>Document existing in-building HVAC/DHW integration constraints</td><td>For each building, identify how a WSHP or related retrofit would connect to existing heating, cooling, ventilation, and DHW systems.</td><td>Integration constraints matrix by building</td><td>P3-04; P3-05</td><td>Yes</td><td>Building systems team</td><td>High</td><td>Needed before proposing new in-building system concepts.</td></tr>
+<tr><td>P3-18</td><td>System Design</td><td>Estimate electrical service and power upgrade needs</td><td>Estimate the electrical demand implications of heat pump options and whether service upgrades are likely required.</td><td>Power requirements memo</td><td>P3-13; P3-17</td><td>Yes</td><td>Electrical analysis support; system design lead</td><td>High</td><td>Coordinate assumptions with the heat pump system concept.</td></tr>
+<tr><td>P3-19</td><td>System Design</td><td>Assess equipment space and installation locations</td><td>Identify likely locations for heat pumps, hydronic equipment, tanks, and distribution components in each building.</td><td>Space planning sketch / siting notes</td><td>P3-17</td><td>Yes</td><td>Building systems team</td><td>Medium</td><td>Can proceed in parallel with electrical analysis.</td></tr>
+<tr><td>P3-20</td><td>System Design</td><td>Develop building-level heat pump retrofit concepts</td><td>Create preliminary retrofit concepts for each building, including heating/cooling approach, DHW implications, and required major equipment.</td><td>Building retrofit concept sheets</td><td>P3-13; P3-17; P3-18; P3-19</td><td>No</td><td>System design lead; building systems team</td><td>High</td><td>This is the core in-building design task.</td></tr>
+<tr><td>P3-21</td><td>System Design</td><td>Assess long-term thermal balance of the network</td><td>Evaluate whether annual heating and cooling loads are balanced enough for a TEN and identify mitigation options if not.</td><td>Thermal balance memo</td><td>P3-13</td><td>Yes</td><td>Energy modeling lead; geothermal lead</td><td>Medium</td><td>Can shape recommendations for supplemental heat rejection or source sizing.</td></tr>
+<tr><td>P3-22</td><td>Alternatives</td><td>Evaluate inclusion of 428 Memorial Drive / Number 6 Club</td><td>Decide whether including Number 6 Club is feasible and beneficial given routing, permissions, renovation timing, and load contribution.</td><td>Go/no-go recommendation for 428 Memorial Drive</td><td>P3-09; P3-13; P3-16</td><td>No</td><td>Project manager; design leads</td><td>Medium</td><td>Treat as a decision point with clearly stated assumptions.</td></tr>
+<tr><td>P3-23</td><td>Alternatives</td><td>Evaluate Charles River / Project 7 source concept</td><td>Assess whether the Charles River concept is worth including as an alternative, stretch option, or out-of-scope note.</td><td>Alternative concept memo</td><td>P3-01; P3-03; P3-13</td><td>Yes</td><td>Research lead; geothermal lead</td><td>Low</td><td>This can remain conceptual if the core scope is already ambitious.</td></tr>
+<tr><td>P3-24</td><td>Costing</td><td>Estimate existing system operating and maintenance costs</td><td>Compile current operating cost and maintenance burden estimates for each building based on bills, equipment type, and available maintenance information.</td><td>Baseline O&amp;M cost table</td><td>P3-06; P3-17</td><td>Yes</td><td>Cost analysis team</td><td>High</td><td>One of the stated project deliverables.</td></tr>
+<tr><td>P3-25</td><td>Costing</td><td>Estimate capital cost for proposed TEN and in-building systems</td><td>Prepare preliminary capital cost estimates for wells, piping, heat pumps, distribution changes, electrical upgrades, controls, and installation.</td><td>Capital cost estimate workbook</td><td>P3-16; P3-20; P3-18</td><td>No</td><td>Cost analysis team; design leads</td><td>High</td><td>Should include major assumptions and contingencies.</td></tr>
+<tr><td>P3-26</td><td>Costing</td><td>Estimate decommissioning and transition costs</td><td>Estimate costs associated with removing, abandoning, or retaining portions of existing systems during conversion.</td><td>Decommissioning cost memo/table</td><td>P3-17; P3-20</td><td>Yes</td><td>Cost analysis team</td><td>Medium</td><td>Can be narrower if exact demolition scope is uncertain.</td></tr>
+<tr><td>P3-27</td><td>Costing</td><td>Estimate proposed system operating and maintenance costs</td><td>Estimate future electricity use, maintenance burden, and other recurring costs for the proposed TEN scenario(s).</td><td>Proposed O&amp;M cost table</td><td>P3-13; P3-20; P3-21</td><td>No</td><td>Cost analysis team; energy modeling support</td><td>High</td><td>Pair this with explicit utility-rate assumptions.</td></tr>
+<tr><td>P3-28</td><td>Costing</td><td>Compare baseline versus proposed scenarios</td><td>Create side-by-side comparison of capital cost, operating cost, maintenance cost, and key benefits/risks for each scenario.</td><td>Scenario comparison matrix</td><td>P3-24; P3-25; P3-26; P3-27</td><td>No</td><td>Cost analysis lead; project manager</td><td>High</td><td>This is the main decision-support output.</td></tr>
+<tr><td>P3-29</td><td>Synthesis</td><td>Develop recommended TEN concept and implementation narrative</td><td>Select the most defensible concept, explain why it is feasible or not, and describe major assumptions, phasing, and risks.</td><td>Recommended concept memo</td><td>P3-16; P3-20; P3-21; P3-22; P3-28</td><td>No</td><td>Project manager; technical leads</td><td>High</td><td>This should directly answer the project goal.</td></tr>
+<tr><td>P3-30</td><td>Synthesis</td><td>Prepare final graphics and tables</td><td>Produce polished figures, maps, load tables, cost tables, and system diagrams for the final report or presentation.</td><td>Final figure/table package</td><td>P3-29</td><td>Yes</td><td>Visualization lead; documentation support</td><td>Medium</td><td>Can overlap with report writing once the preferred concept is stable.</td></tr>
+<tr><td>P3-31</td><td>Reporting</td><td>Draft final report</td><td>Write the final report covering methods, assumptions, literature review, existing conditions, proposed design, costs, risks, and recommendations.</td><td>Complete draft report</td><td>P3-03; P3-28; P3-29</td><td>No</td><td>Writing lead; section authors</td><td>High</td><td>Section drafting can start early, but final assembly depends on completed analysis.</td></tr>
+<tr><td>P3-32</td><td>Reporting</td><td>Review and QA the final report</td><td>Check calculations, consistency, citations, figure labeling, and whether conclusions match the evidence.</td><td>QA comments log and revised report</td><td>P3-31</td><td>No</td><td>QA reviewer(s) not primary authors</td><td>High</td><td>Assign to teammates who were less involved in the specific section they review.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <script>
+    const sortState = {};
+
+    function normalizeValue(value, type) {
+      const text = value.trim().toLowerCase();
+      if (type === "priority") {
+        const order = { high: 0, medium: 1, low: 2 };
+        return order[text] ?? 99;
+      }
+      if (type === "task-id") {
+        const match = text.match(/(\d+)$/);
+        return match ? Number(match[1]) : Number.MAX_SAFE_INTEGER;
+      }
+      return text;
+    }
+
+    function clearHeaderState(headers) {
+      headers.forEach((header) => {
+        header.classList.remove("sorted-asc", "sorted-desc");
+      });
+    }
+
+    function sortTable(columnIndex) {
+      const table = document.getElementById("task-table");
+      const tbody = table.tBodies[0];
+      const headers = Array.from(table.tHead.rows[0].cells);
+      const header = headers[columnIndex];
+      const type = header.dataset.type || "text";
+      const rows = Array.from(tbody.rows);
+      const direction = sortState[columnIndex] === "asc" ? "desc" : "asc";
+
+      rows.sort((a, b) => {
+        const aValue = normalizeValue(a.cells[columnIndex].innerText, type);
+        const bValue = normalizeValue(b.cells[columnIndex].innerText, type);
+
+        if (aValue < bValue) return direction === "asc" ? -1 : 1;
+        if (aValue > bValue) return direction === "asc" ? 1 : -1;
+        return 0;
+      });
+
+      clearHeaderState(headers);
+      header.classList.add(direction === "asc" ? "sorted-asc" : "sorted-desc");
+      sortState[columnIndex] = direction;
+      rows.forEach((row) => tbody.appendChild(row));
+    }
+  </script>
+</body>
+</html>
